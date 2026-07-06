@@ -12,14 +12,26 @@ Within the broader GlowPipe pipeline, I was responsible for the streaming layer 
 
 ## Architecture
 
-```
-Kafka Producers → Kafka (3 topics) → Spark Structured Streaming → PostgreSQL → Grafana
-```
+![Architecture Diagram](assets/architecture_diagram.jpg)
 
 - **Kafka**: Multi-producer setup publishing to 3 topics — live user events, ingredient safety checks, and simulated traffic.
 - **Spark Structured Streaming**: A single streaming job running 7 parallel queries, answering 5 distinct business questions in real time (trending products, formulation safety, conversion funnels, pricing sensitivity, ingredient toxicity signals).
 - **PostgreSQL**: 7 indexed tables optimized for low-latency dashboard queries against streaming output.
 - **Grafana**: A 15-panel real-time dashboard (10s refresh) covering KPIs, tables, time series, and distribution views across all 5 business questions.
+
+<details>
+<summary>Proof: 7 streaming queries running concurrently</summary>
+
+![Streaming queries log](assets/streaming_queries_log.png)
+
+</details>
+
+<details>
+<summary>Proof: PostgreSQL tables populated by the stream</summary>
+
+![PostgreSQL tables](assets/postgres_tables.png)
+
+</details>
 
 ## Business Questions Answered
 
@@ -78,7 +90,8 @@ Grafana dashboard available at `localhost:3000` (default creds: `admin` / `admin
 
 ## Dashboard Preview
 
-*(add a screenshot here)*
+![Dashboard — top panels](assets/dashboard_top.png)
+![Dashboard — bottom panels](assets/dashboard_bottom.png)
 
 ## Acknowledgments
 
